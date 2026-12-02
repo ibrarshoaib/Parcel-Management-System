@@ -1,0 +1,68 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "ParcelPoint: Check g++ version",
+      "type": "process",
+      "command": "g++",
+      "args": ["--version"],
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "env": {
+          "PATH": "C:\\raylib\\w64devkit\\bin;${env:PATH}"
+        }
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "ParcelPoint: Compile Only",
+      "type": "process",
+      "command": "g++",
+      "args": [
+        "-std=c++11",
+        "-I",
+        "C:\\raylib\\raylib\\src",
+        "main.cpp",
+        "module1.cpp",
+        "module2.cpp",
+        "-o",
+        "parcelpoint.exe",
+        "-L",
+        "C:\\raylib\\raylib\\src",
+        "-lraylib",
+        "-lopengl32",
+        "-lgdi32",
+        "-lwinmm"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "env": {
+          "PATH": "C:\\raylib\\w64devkit\\bin;${env:PATH}"
+        }
+      },
+      "problemMatcher": "$gcc"
+    },
+    {
+      "label": "ParcelPoint: Run Existing EXE",
+      "type": "process",
+      "command": "${workspaceFolder}\\parcelpoint.exe",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "ParcelPoint: Build and Run",
+      "dependsOn": [
+        "ParcelPoint: Compile Only",
+        "ParcelPoint: Run Existing EXE"
+      ],
+      "dependsOrder": "sequence",
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "problemMatcher": []
+    }
+  ]
+}
